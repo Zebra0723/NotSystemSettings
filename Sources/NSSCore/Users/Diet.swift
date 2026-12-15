@@ -14,7 +14,7 @@ public enum KeepList {
         "secd", "trustd", "cloudd", "cfprefsd", "distnoted", "contactsd", "addressbook", "contacts.",
         "apsd", "keychain", "security", "accountsd", "pboard", "systemuiserver", "loginwindow",
         "windowserver", "biomeagent", "screentime", "familycontrols", "usagetracking",
-        "speech", "texttospeech", "voiceover", "accessibility", "authkit", "coreauthd",
+        "speech", "texttospeech", "tts", "voiceover", "accessibility", "authkit", "coreauthd",
         "dock.agent", "com.apple.dock", "lsd", "launchservicesd", "tccd", "opendirectoryd",
         "notifyd", "usernoted", "universalaccess", "messages", "commcenter",
     ]

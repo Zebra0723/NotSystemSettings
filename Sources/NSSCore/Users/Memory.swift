@@ -54,7 +54,7 @@ public enum MemoryParser {
             guard inTable, !t.isEmpty else { continue }
             let parts = t.split(separator: " ", maxSplits: 3, omittingEmptySubsequences: true)
             guard parts.count >= 3, let pid = Int(parts[0]), let uid = Int(parts[1]), let mem = parseSize(String(parts[2])) else { continue }
-            rows.append((pid, uid, mem, parts.count > 3 ? String(parts[3]) : ""))
+            rows.append((pid, uid, mem, parts.count > 3 ? parts[3].trimmingCharacters(in: .whitespaces) : ""))
         }
         return rows
     }
