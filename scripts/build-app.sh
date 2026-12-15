@@ -12,8 +12,9 @@ APP="build/$APP_NAME.app"
 IDENTITY="${SIGN_IDENTITY:--}"   # "-" = ad-hoc (free, no account needed)
 
 echo "▸ Running tests"
-if ! swift test 2>&1 | tee build/test.log | grep -E "error:|Executed [0-9]+ tests" ; then :; fi
-if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
+if swift test > build/test.log 2>&1; then
+  grep -E "Executed [0-9]+ tests" build/test.log | tail -1
+else
   echo "✗ Tests/build failed. Errors:"; grep -E "error:" build/test.log | sort -u | head -60
   echo "(full log: build/test.log)"; exit 1
 fi
