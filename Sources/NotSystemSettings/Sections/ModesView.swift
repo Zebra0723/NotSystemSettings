@@ -12,7 +12,7 @@ struct ModesView: View {
         Form {
             HeaderCard(pane: .modes)
 
-            Section("Modes") {
+            Section {
                 ForEach(app.config.modes) { mode in
                     HStack(spacing: 12) {
                         Image(systemName: mode.symbol)
@@ -50,6 +50,8 @@ struct ModesView: View {
                     app.config.modes.append(m)
                     editing = m
                 } label: { Label("Add Mode", systemImage: "plus") }
+            } header: {
+                Text("Modes")
             } footer: {
                 Text("Turning a mode off restores everything it changed, in reverse order. If another active mode changed the same thing later, that mode keeps control until it turns off.")
                     .font(.caption).foregroundStyle(.secondary)

@@ -267,7 +267,9 @@ struct ServicesView: View {
                     ForEach(domains, id: \.0) { Text($0.1).tag($0.0) }
                 }
                 Picker("Show", selection: $filter) {
-                    Text("All").tag(0); Text("Apple").tag(1); Text("Third-party").tag(2)
+                    Text("All").tag(0)
+                    Text("Apple").tag(1)
+                    Text("Third-party").tag(2)
                 }.pickerStyle(.segmented)
                 TextField("Search labels", text: $search)
             }
