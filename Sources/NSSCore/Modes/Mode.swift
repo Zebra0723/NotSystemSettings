@@ -129,6 +129,7 @@ public struct Mode: Codable, Hashable, Identifiable, Sendable {
 }
 
 public struct ActiveModeRecord: Codable, Hashable, Sendable {
+    public init(modeID: UUID, modeName: String, activatedAt: Date, actions: [RecordedAction]) { self.modeID = modeID; self.modeName = modeName; self.activatedAt = activatedAt; self.actions = actions }
     public var modeID: UUID
     public var modeName: String
     public var activatedAt: Date
@@ -136,6 +137,7 @@ public struct ActiveModeRecord: Codable, Hashable, Sendable {
 }
 
 public struct RecordedAction: Codable, Hashable, Sendable {
+    public init(action: ChangeAction, restore: Bool) { self.action = action; self.restore = restore }
     public var action: ChangeAction
     public var restore: Bool
 }

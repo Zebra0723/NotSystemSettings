@@ -1,6 +1,7 @@
 import Foundation
 
 public struct ModeReport: Sendable {
+    public init() {}
     public var applied: [ChangeAction] = []
     public var failures: [(step: String, error: String)] = []
     public var relaunch: Set<RelaunchTarget> = []

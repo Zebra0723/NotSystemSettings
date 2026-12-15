@@ -27,6 +27,7 @@ public struct CometConfig: Codable, Hashable, Sendable {
 }
 
 public struct CometProcess: Hashable, Sendable {
+    public init(pid: Int, elapsedSeconds: Int, command: String) { self.pid = pid; self.elapsedSeconds = elapsedSeconds; self.command = command }
     public var pid: Int
     public var elapsedSeconds: Int
     public var command: String

@@ -1,6 +1,7 @@
 import Foundation
 
 public struct ProcessMemory: Codable, Hashable, Identifiable, Sendable {
+    public init(pid: Int, uid: Int, user: String, command: String, footprint: Int64) { self.pid = pid; self.uid = uid; self.user = user; self.command = command; self.footprint = footprint }
     public var pid: Int
     public var uid: Int
     public var user: String
@@ -11,6 +12,7 @@ public struct ProcessMemory: Codable, Hashable, Identifiable, Sendable {
 }
 
 public struct UserMemory: Codable, Hashable, Identifiable, Sendable {
+    public init(uid: Int, user: String, total: Int64, processCount: Int, top: [ProcessMemory]) { self.uid = uid; self.user = user; self.total = total; self.processCount = processCount; self.top = top }
     public var uid: Int
     public var user: String
     public var total: Int64
@@ -128,6 +130,7 @@ public enum MemoryParser {
 }
 
 public struct MacUser: Codable, Hashable, Identifiable, Sendable {
+    public init(name: String, realName: String, uid: Int, loggedIn: Bool) { self.name = name; self.realName = realName; self.uid = uid; self.loggedIn = loggedIn }
     public var name: String
     public var realName: String
     public var uid: Int

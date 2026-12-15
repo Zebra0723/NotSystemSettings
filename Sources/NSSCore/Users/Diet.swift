@@ -38,6 +38,7 @@ public enum KeepList {
 }
 
 public struct DietCategory: Codable, Hashable, Identifiable, Sendable {
+    public init(id: String, title: String, patterns: [String]) { self.id = id; self.title = title; self.patterns = patterns }
     public var id: String
     public var title: String
     public var patterns: [String]
@@ -79,6 +80,7 @@ public enum DietCatalog {
 }
 
 public struct DietCandidate: Codable, Hashable, Identifiable, Sendable {
+    public init(label: String, category: String, running: Bool, alreadyDisabled: Bool, footprint: Int64? = nil, selected: Bool) { self.label = label; self.category = category; self.running = running; self.alreadyDisabled = alreadyDisabled; self.footprint = footprint; self.selected = selected }
     public var label: String
     public var category: String
     public var running: Bool
@@ -89,6 +91,7 @@ public struct DietCandidate: Codable, Hashable, Identifiable, Sendable {
 }
 
 public struct DietPlan: Codable, Hashable, Sendable {
+    public init(uid: Int, user: String, candidates: [DietCandidate], protectedMatches: [String]) { self.uid = uid; self.user = user; self.candidates = candidates; self.protectedMatches = protectedMatches }
     public var uid: Int
     public var user: String
     public var candidates: [DietCandidate]

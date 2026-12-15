@@ -1,6 +1,7 @@
 import Foundation
 
 public struct LaunchService: Codable, Hashable, Identifiable, Sendable {
+    public init(label: String, pid: Int? = nil, lastExit: String, domain: String, disabled: Bool, plistPath: String? = nil, footprint: Int64? = nil) { self.label = label; self.pid = pid; self.lastExit = lastExit; self.domain = domain; self.disabled = disabled; self.plistPath = plistPath; self.footprint = footprint }
     public var label: String
     public var pid: Int?
     public var lastExit: String

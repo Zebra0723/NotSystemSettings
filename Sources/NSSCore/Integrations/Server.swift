@@ -23,6 +23,7 @@ public struct ServerConfig: Codable, Hashable, Sendable {
 }
 
 public struct ServerHealth: Hashable, Sendable {
+    public init(load1: Double, load5: Double, load15: Double, cpus: Int, memTotal: Int64, memAvailable: Int64, diskTotal: Int64, diskUsed: Int64, uptimeSeconds: Int) { self.load1 = load1; self.load5 = load5; self.load15 = load15; self.cpus = cpus; self.memTotal = memTotal; self.memAvailable = memAvailable; self.diskTotal = diskTotal; self.diskUsed = diskUsed; self.uptimeSeconds = uptimeSeconds }
     public var load1: Double, load5: Double, load15: Double
     public var cpus: Int
     public var memTotal: Int64, memAvailable: Int64
@@ -33,6 +34,7 @@ public struct ServerHealth: Hashable, Sendable {
 }
 
 public struct TmuxSession: Hashable, Identifiable, Sendable {
+    public init(name: String, windows: Int, created: Date? = nil, attached: Bool) { self.name = name; self.windows = windows; self.created = created; self.attached = attached }
     public var name: String
     public var windows: Int
     public var created: Date?

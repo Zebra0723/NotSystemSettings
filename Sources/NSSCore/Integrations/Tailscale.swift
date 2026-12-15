@@ -1,6 +1,7 @@
 import Foundation
 
 public struct TailscalePeer: Codable, Hashable, Identifiable, Sendable {
+    public init(id: String, hostName: String, dnsName: String, ips: [String], online: Bool, os: String, isExitNode: Bool, exitNodeOption: Bool) { self.id = id; self.hostName = hostName; self.dnsName = dnsName; self.ips = ips; self.online = online; self.os = os; self.isExitNode = isExitNode; self.exitNodeOption = exitNodeOption }
     public var id: String
     public var hostName: String
     public var dnsName: String
@@ -18,6 +19,7 @@ public struct TailscalePeer: Codable, Hashable, Identifiable, Sendable {
 }
 
 public struct TailscaleStatus: Sendable {
+    public init(backendState: String, selfName: String, peers: [TailscalePeer]) { self.backendState = backendState; self.selfName = selfName; self.peers = peers }
     public var backendState: String
     public var selfName: String
     public var peers: [TailscalePeer]

@@ -66,6 +66,7 @@ public enum FileKind: String, CaseIterable, Codable, Sendable {
 }
 
 public struct ScannedItem: Hashable, Identifiable, Sendable {
+    public init(path: String, name: String, kind: FileKind, size: Int64, date: Date) { self.path = path; self.name = name; self.kind = kind; self.size = size; self.date = date }
     public var path: String
     public var name: String
     public var kind: FileKind
@@ -142,6 +143,7 @@ public enum ScreenshotTidy {
 }
 
 public struct BTMItem: Hashable, Identifiable, Sendable {
+    public init(name: String, developer: String, type: String, disposition: String, identifier: String, url: String) { self.name = name; self.developer = developer; self.type = type; self.disposition = disposition; self.identifier = identifier; self.url = url }
     public var name: String
     public var developer: String
     public var type: String

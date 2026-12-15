@@ -1,6 +1,7 @@
 import Foundation
 
 public struct VerificationResult: Codable, Hashable, Sendable {
+    public init(settingID: String, readable: Bool, writable: Bool, note: String) { self.settingID = settingID; self.readable = readable; self.writable = writable; self.note = note }
     public var settingID: String
     public var readable: Bool
     public var writable: Bool
