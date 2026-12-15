@@ -5,16 +5,24 @@
 #   SIGN_IDENTITY="Apple Development: you@…" ./scripts/build-app.sh   → sign with your free Apple ID team
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p build
 
 APP_NAME=NotSystemSettings
 APP="build/$APP_NAME.app"
 IDENTITY="${SIGN_IDENTITY:--}"   # "-" = ad-hoc (free, no account needed)
 
 echo "▸ Running tests"
-swift test --quiet
+if ! swift test 2>&1 | tee build/test.log | grep -E "error:|Executed [0-9]+ tests" ; then :; fi
+if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
+  echo "✗ Tests/build failed. Errors:"; grep -E "error:" build/test.log | sort -u | head -60
+  echo "(full log: build/test.log)"; exit 1
+fi
 
 echo "▸ Building release (arm64)"
-swift build -c release --arch arm64
+if ! swift build -c release --arch arm64 > build/build.log 2>&1; then
+  echo "✗ Build failed. Errors:"; grep -E "error:" build/build.log | sort -u | head -60
+  echo "(full log: build/build.log)"; exit 1
+fi
 BIN="$(swift build -c release --arch arm64 --show-bin-path)/$APP_NAME"
 
 echo "▸ Assembling $APP"
